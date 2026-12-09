@@ -1,0 +1,100 @@
+# Dashboard settings for Decap CMS (https://decapcms.org). The owner logs in at /admin.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/tobacco-outlet          # CHANGE to the real GitHub repo, e.g. spacedstudios/stop-n-go-market
+  branch: main
+  # base_url: https://YOUR-LOGIN-HELPER.example.com   # needed for login if the site is NOT hosted on Netlify
+
+media_folder: "images/uploads"
+public_folder: "images/uploads"
+collections:
+- name: website
+  label: Website
+  editor:
+    preview: false
+  files:
+  - label: Jingle & specials
+    name: settings
+    file: settings.json
+    fields:
+    - label: Jingle button
+      name: jingle
+      widget: object
+      collapsed: true
+      fields:
+      - label: Show the jingle button
+        name: enabled
+        widget: boolean
+        default: true
+      - label: Button text
+        name: label
+        widget: string
+      - label: Jingle audio file (MP3)
+        name: file
+        widget: file
+        required: false
+        allow_multiple: false
+    - label: Specials
+      name: specials
+      widget: object
+      collapsed: false
+      fields:
+      - label: Show specials on the website (banner + pop-up)
+        name: enabled
+        widget: boolean
+        default: true
+      - label: Pop up automatically when someone visits
+        name: popup_on_visit
+        widget: boolean
+        default: true
+      - label: Pop-up banner photo (wide picture, about 3 times wider than tall)
+        name: banner
+        widget: image
+        required: false
+      - label: Show the "Be the first to know" email sign-up
+        name: signup_enabled
+        widget: boolean
+        default: true
+      - label: Good through (specials hide themselves after this day)
+        name: valid_through
+        widget: datetime
+        format: YYYY-MM-DD
+        date_format: MM/DD/YYYY
+        time_format: false
+        required: false
+        default: ''
+      - label: Deals
+        name: deals
+        widget: list
+        summary: '{{fields.name}} · {{fields.price}}'
+        fields:
+        - label: Item
+          name: name
+          widget: string
+        - label: Details (size, brands, mix & match…)
+          name: detail
+          widget: string
+          required: false
+        - label: Price
+          name: price
+          widget: string
+          hint: e.g. $19.99 or 2 for $5
+  - label: Subscribers & emails
+    name: emails
+    file: emails.json
+    fields:
+    - label: Subscribers & emails
+      name: emails
+      widget: object
+      collapsed: false
+      fields:
+      - label: Email subject
+        name: subject
+        widget: string
+      - label: Short intro at the top of the email
+        name: intro
+        widget: text
+      - label: Subscriber list and send
+        name: tools
+        widget: subscribers
+        required: false

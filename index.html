@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>/* Owner settings, edited from the /admin dashboard. If the file can't load, the page keeps its built-in content. */
+window.SETTINGS=fetch('settings.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tobacco Outlet | Cigarettes, Cartons, Vapes &amp; Cigars in Loudon, TN</title>
+<meta name="description" content="Tobacco and vape shop on Mulberry St in Loudon, TN. Cigarettes by the pack or carton, cigars, vapes, rolling tobacco and accessories. Open late, 7 days. 21+.">
+<meta property="og:title" content="Tobacco Outlet | Tobacco &amp; Vape Shop in Loudon, TN">
+<meta property="og:description" content="Cigarettes, cigars, vapes and accessories on Mulberry St in Loudon. Rated 4.8 stars on Google.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Tobacco Outlet">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="geo.region" content="US-TN">
+<meta name="geo.placename" content="Loudon, Tennessee">
+<!-- SEO, once the site is live on its domain: add <link rel="canonical" href="https://YOUR-DOMAIN.com/">,
+     make og:image and the schema "image" full https:// addresses, then submit sitemap.xml in Google Search Console. -->
+
+<!-- Link preview image (make it a full address once live):
+<meta property="og:image" content="https://YOUR-DOMAIN.com/images/og-storefront.jpg"> -->
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Store",
+  "name": "Tobacco Outlet",
+  "description": "Tobacco and vape shop on Mulberry Street in Loudon, Tennessee: cigarettes by the pack or carton, cigars, vapes, rolling tobacco and smoke accessories. 21+ only.",
+  "priceRange": "$",
+  "currenciesAccepted": "USD",
+  "areaServed": {"@type": "City", "name": "Loudon, Tennessee"},
+  "geo": {"@type": "GeoCoordinates", "latitude": 35.7327955, "longitude": -84.3476797},
+  "telephone": "+1-865-657-3697",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "916 Mulberry St",
+    "addressLocality": "Loudon",
+    "addressRegion": "TN",
+    "postalCode": "37774",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [
+    {"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"08:00","closes":"23:00"},
+    {"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"22:00"}
+  ],
+  "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJPf8UPS1_XogRU_Ofdv2bbuM"
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: trusted local shop, straight talk, adults only; sister to the Stop N Go site.
+   IDEA: a tobacco leaf and a glowing ember: deep leaf green field, ember orange accent.
+   PICTURE: storefront photo slot in the hero, product photos per category.
+   COLOUR and TYPE: leaf green, white, ember orange, gold stars; Anton signage + Archivo.
+   LAYOUT: sticky bar with Call, hero with rating, categories, specials band, map + info, sister store, footer. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#111512);--ink:light-dark(#141a16,#eef2ee);--mute:light-dark(#56605a,#a3aca6);
+  --leaf:#17331f;--leaf2:#22472d;--ember:#f05a28;--gold:#f6b93b;--card:light-dark(#f2f4f1,#1a201c);--line:light-dark(#dfe4df,#2a322c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:.01em}
+h2{font-size:clamp(32px,5vw,48px)}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.b-ember{background:var(--ember);color:#fff}.b-gold{background:var(--gold);color:#1a1a1a}.b-ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+/* Image placeholder: swap the whole .ph div for an <img> when photos are ready */
+.ph{position:relative;display:grid;place-items:center;text-align:center;padding:18px;border-radius:14px;
+  background:repeating-linear-gradient(135deg,rgba(246,185,59,.13) 0 14px,rgba(246,185,59,.04) 14px 28px),var(--card);
+  border:2px dashed rgba(246,185,59,.8);color:var(--mute);font-size:14px;line-height:1.4}
+.ph b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.ph small{display:block;margin-top:6px;font-size:13px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<!-- ===== PREVIEW SWITCHER (for Daye only) — DELETE this whole block before the site goes live ===== -->
+<div id="devbar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;padding:8px 12px;background:#000;color:#fff;font:600 13px/1.2 Archivo,system-ui,sans-serif;position:relative;z-index:100">
+  <span style="opacity:.65">Preview:</span>
+  <a href="https://claude.ai/artifact/AvFbPwJEFhEi5KQRiYJW9S" target="_top" style="color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;background:#333">Stop N Go Market</a>
+  <a href="https://claude.ai/artifact/EuKWVMVybDegBWM5kRpLRY" target="_top" style="color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;background:#f05a28">Tobacco Outlet</a>
+  <a href="https://claude.ai/artifact/FydgRinDaNxmAtxmoq4ThB" target="_top" style="color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;background:#333">QR Signs</a>
+  <span style="width:1px;height:22px;background:#444;margin:0 4px"></span>
+  <span id="devsizes" style="display:inline-flex;gap:4px;background:#222;border-radius:999px;padding:3px">
+    <button type="button" data-w="1280" style="all:unset;cursor:pointer;padding:6px 12px;border-radius:999px">Desktop</button>
+    <button type="button" data-w="820" style="all:unset;cursor:pointer;padding:6px 12px;border-radius:999px">iPad</button>
+    <button type="button" data-w="390" style="all:unset;cursor:pointer;padding:6px 12px;border-radius:999px">Phone</button>
+  </span>
+</div>
+<script>
+{
+  const bar=document.getElementById('devbar');
+  if(location.hash==='#framed'){bar.style.display='none';document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#sister .go');if(!x)return;const u=new URL(x.getAttribute('href'),location.href);if(u.origin!==location.origin)return;e.preventDefault();parent.postMessage({devGo:u.pathname},location.origin);});}
+  else{
+    addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&typeof e.data.devGo==='string')location.href=e.data.devGo;});
+    const ACC='#f05a28';let ov=null,cur=0;
+    const paint=()=>bar.querySelectorAll('#devsizes button').forEach(b=>{const on=+b.dataset.w===cur;b.style.background=on?ACC:'transparent';b.style.color=on?'#fff':'#bbb';});
+    const fit=()=>{if(!ov)return;const f=ov.querySelector('iframe'),top=bar.offsetHeight,
+      s=Math.min(1,(innerWidth-24)/cur),h=(innerHeight-top-24)/s;
+      f.style.width=cur+'px';f.style.height=h+'px';f.style.transform='scale('+s+')';ov.style.top=top+'px';};
+    const show=w=>{cur=w;try{sessionStorage.setItem('dev_w',w);}catch(e){}
+      if(ov){ov.remove();ov=null;document.body.style.overflow='';}
+      if(w){ov=document.createElement('div');
+        ov.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#2a2d31;display:flex;justify-content:center;padding-top:12px;overflow:hidden';
+        const f=document.createElement('iframe');f.title='Device preview';
+        f.src=location.href.split('#')[0]+'#framed';
+        f.style.cssText='border:0;background:#fff;border-radius:22px;box-shadow:0 0 0 8px #111,0 20px 60px rgba(0,0,0,.5);transform-origin:top center;flex:none';
+        ov.appendChild(f);document.body.appendChild(ov);document.body.style.overflow='hidden';fit();}
+      paint();};
+    bar.querySelectorAll('#devsizes button').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.w)));
+    addEventListener('resize',fit);
+    let saved=1280;try{saved=+sessionStorage.getItem('dev_w')||1280;}catch(e){}
+    show(saved);
+  }
+}
+</script>
+<!-- ===== END PREVIEW SWITCHER ===== -->
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--leaf);color:#fff;border-bottom:4px solid var(--ember)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{flex:none}
+.logo span{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.02em;line-height:1}
+.logo em{font-style:normal;color:var(--gold)}
+.nav{display:flex;gap:6px 18px;align-items:center;flex-wrap:wrap}
+.nav a{text-decoration:none;font-weight:600;font-size:15px;opacity:.9;padding:10px 2px}
+.nav a:hover{opacity:1;color:var(--gold)}
+.nav .btn{min-height:44px;padding:0 18px}
+@media(max-width:640px){.nav a:not(.btn){display:none}}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Tobacco Outlet home">
+      <!-- IMAGE (optional): replace this leaf mark with your logo, e.g. <img src="images/logo.png" alt="Tobacco Outlet" height="44"> -->
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 37 C6 30 4 14 20 3 C36 14 34 30 20 37Z" fill="#3f7a4c"/>
+        <path d="M20 37 V8 M20 18 L13 13 M20 24 L12 19 M20 18 L27 13 M20 24 L28 19" stroke="#bfe0b8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <circle cx="31" cy="33" r="4" fill="var(--ember)"/>
+      </svg>
+      <span>TOBACCO <em>OUTLET</em><br><small style="font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.18em;opacity:.8">LOUDON, TN</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#carry">What we carry</a>
+      <a href="#specials" data-open-specials>Specials</a>
+      <a href="#visit">Find us</a>
+      <a class="btn b-ember" href="tel:+18656573697">Call (865) 657-3697</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--leaf);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-120px;top:-140px;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,90,40,.28),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,3.5vw,48px);align-items:center;max-width:1360px}
+.hero .kick{font:800 15px/1.35 Archivo,system-ui,sans-serif;letter-spacing:.02em;margin:0 0 12px;text-wrap:balance}
+.hero .slogan{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.01em}
+.hero .kick{color:var(--gold)}
+.hero .slogan{font-size:clamp(46px,7.5vw,90px)}
+.hero .slogan .g{color:var(--gold)}
+.hero p{font-size:19px;color:#d3ddd5;max-width:36ch;margin:16px 0 22px}
+.rating{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px 12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;padding:10px 16px;margin-bottom:22px;text-decoration:none}
+.rating .num{font-family:Anton,Impact,sans-serif;font-size:34px;line-height:1}
+.stars{color:var(--gold);font-size:22px;letter-spacing:2px;white-space:nowrap}
+.rating small{font-size:14px;color:#d3ddd5;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.rating:hover{border-color:var(--gold)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.addr{margin-top:22px;font-size:15px;color:#b5c2b8}
+.addr strong{color:#fff}
+.hero-img{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:clamp(240px,34vw,520px);object-fit:cover;object-position:50% 45%;border-radius:16px;
+  box-shadow:0 0 0 4px var(--gold),0 24px 60px rgba(0,0,0,.5);background:#24272c}
+.hero .ph{min-height:clamp(260px,38vw,440px);background-color:var(--leaf2);color:#c3cfc6}
+.hero .ph b{color:#fff}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <!-- RATING: update the number and count from your Google listing now and then -->
+      <a class="rating" href="https://www.google.com/maps/place/?q=place_id:ChIJPf8UPS1_XogRU_Ofdv2bbuM" aria-label="Rated 4.8 out of 5 stars from 119 Google reviews">
+        <span class="num">4.8</span><span class="stars" aria-hidden="true">★★★★★</span><small>119 Google reviews</small>
+      </a>
+      <h1 class="kick">Tobacco Outlet · Tobacco &amp; vape shop on Mulberry St in Loudon, TN</h1>
+      <p class="slogan">Loudon's <span class="g">tobacco</span> shop.</p>
+      <p>Cigarettes, cigars, vapes, rolling tobacco and accessories at fair prices, right on Mulberry Street.</p>
+      <div class="cta">
+        <a class="btn b-gold" href="https://www.google.com/maps/dir/?api=1&destination=916+Mulberry+St+Loudon+TN+37774">Get directions</a>
+        <a class="btn b-ghost" href="tel:+18656573697">Call the store</a>
+        <a class="btn b-ghost" href="https://search.google.com/local/writereview?placeid=ChIJPf8UPS1_XogRU_Ofdv2bbuM">★ Leave a review</a>
+      </div>
+      <div class="addr"><strong>916 Mulberry St, Loudon, TN 37774</strong> · <span style="white-space:nowrap">(865) 657-3697</span> · <span style="white-space:nowrap">21+ only</span></div>
+    </div>
+    <div class="hero-media">
+    <img class="hero-img" src="images/storefront.jpg" width="1600" height="900" fetchpriority="high"
+      alt="Tobacco Outlet storefront at 916 Mulberry St in Loudon, TN at sunset, with red roof, yellow sign and drive-through">
+    <div class="jg">
+      <!-- JINGLE: put the audio file in an "audio" folder and set JINGLE_SRC below, e.g. "audio/jingle.mp3". Until then a placeholder tune plays. -->
+      <button class="jbtn" id="jingleBtn" type="button" aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="jt">♪ Play the Tobacco Outlet jingle</span></button>
+    </div>
+<style>
+.jg{display:flex;justify-content:center;margin-top:20px}
+.jbtn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 24px 0 18px;border-radius:999px;border:2px solid #f6b93b;background:rgba(255,255,255,.06);
+  color:#fff;font:800 17px/1 Archivo,system-ui,sans-serif;cursor:pointer;transition:background .2s,transform .2s}
+.jbtn:hover{background:#f6b93b;color:#17331f;transform:translateY(-2px)}
+.jbtn:focus-visible{outline:3px solid #f6b93b;outline-offset:3px}
+.eq{display:inline-flex;align-items:flex-end;gap:3px;height:20px}
+.eq i{width:4px;height:6px;border-radius:2px;background:currentColor;display:block}
+.jbtn.playing{background:#f6b93b;color:#17331f;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 0 28px #f6b93b}
+.jbtn.playing .eq i{animation:jEq .5s ease-in-out infinite alternate}
+.jbtn.playing .eq i:nth-child(2){animation-delay:-.2s}.jbtn.playing .eq i:nth-child(3){animation-delay:-.35s}.jbtn.playing .eq i:nth-child(4){animation-delay:-.1s}.jbtn.playing .eq i:nth-child(5){animation-delay:-.45s}
+@keyframes jEq{from{height:4px}to{height:20px}}
+</style>
+<script>
+{
+  let JINGLE_SRC = "audio/jingle-outlet.mp3"; // e.g. "audio/jingle.mp3"
+  const NOTES = [[57,1.5],[60,1],[62,1],[63,.5],[64,2],[0,.5],[67,1],[64,1],[62,1],[60,1],[57,3]]; // placeholder tune: [midi note, beats]
+  const btn=document.getElementById('jingleBtn'), label=btn.querySelector('.jt'); let idle=label.textContent;
+  window.SETTINGS.then(S=>{const j=S&&S.jingle;if(!j)return;
+    if(j.enabled===false){const w=btn.closest('.jg');if(w)w.remove();return;}
+    if(j.file)JINGLE_SRC=j.file;
+    if(j.label){idle=j.label;if(!btn.classList.contains('playing'))label.textContent=j.label;}});
+  let ctx=null, oscs=[], audio=null, timer=0;
+  const stop=()=>{clearTimeout(timer);oscs.forEach(o=>{try{o.stop()}catch(e){}});oscs=[];if(audio){audio.pause();audio=null;}
+    btn.classList.remove('playing');btn.setAttribute('aria-pressed','false');label.textContent=idle;};
+  const synth=()=>{
+    ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); if(ctx.state==='suspended')ctx.resume();
+    let t=ctx.currentTime+.05; const B=0.24;
+    for(const [n,b] of NOTES){ if(n){ const o=ctx.createOscillator(), g=ctx.createGain(); o.type='triangle'; o.frequency.value=440*Math.pow(2,(n-69)/12);
+        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.18,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+b*B*.95);
+        o.connect(g).connect(ctx.destination); o.start(t); o.stop(t+b*B); oscs.push(o);} t+=b*B; }
+    timer=setTimeout(stop,(t-ctx.currentTime)*1000+150);
+  };
+  btn.addEventListener('click',()=>{
+    if(btn.classList.contains('playing')){stop();return;}
+    btn.classList.add('playing');btn.setAttribute('aria-pressed','true');label.textContent='Playing… tap to stop';
+    try{ if(JINGLE_SRC){audio=new Audio(JINGLE_SRC);audio.onended=stop;audio.play().catch(stop);} else synth(); }catch(e){stop();}
+  });
+}
+</script>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DRIVE-THRU STRIP ===== -->
+<style>
+.dthru{background:var(--dt-bg);color:#fff;overflow:hidden;border-top:4px solid var(--dt-a);border-bottom:4px solid var(--dt-a)}
+.dt-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(18px,3vw,40px);align-items:center;padding-top:22px;padding-bottom:22px}
+.dt-tag{display:inline-block;font:800 12px/1 Archivo,system-ui,sans-serif;letter-spacing:.16em;color:var(--dt-ink);background:var(--dt-c);border-radius:999px;padding:7px 12px;margin-bottom:10px}
+.dthru h2{margin:0;font-size:clamp(34px,4.6vw,54px);line-height:1;color:#fff}
+.dthru h2 span{color:var(--dt-c)}
+.dthru p{margin:10px 0 0;font-size:17px;color:rgba(255,255,255,.82);max-width:34ch}
+.dt-scene{position:relative;height:150px;border-radius:16px;overflow:hidden;background:linear-gradient(#ffffff14,#ffffff05 60%,transparent)}
+.dt-road{position:absolute;left:0;right:0;bottom:0;height:46px;background:#2b2e33;border-top:3px solid #3a3e45}
+.dt-road::after{content:"";position:absolute;left:0;right:0;top:20px;height:4px;background:repeating-linear-gradient(90deg,#f5d36a 0 34px,transparent 34px 64px);opacity:.85}
+.dt-booth{position:absolute;right:13%;bottom:44px;width:120px;height:96px}
+.dt-sign{position:absolute;right:calc(13% + 132px);bottom:102px;font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:.05em;color:var(--dt-ink);background:var(--dt-c);padding:8px 12px 7px;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.35);white-space:nowrap}
+.dt-sign i{display:inline-block;font-style:normal;margin-left:6px;animation:dtArrow 1s ease-in-out infinite}
+.dt-sign::after{content:"";position:absolute;right:14px;bottom:-58px;width:5px;height:58px;margin-left:-2px;background:#888}
+.dt-car{position:absolute;bottom:20px;left:-30%;width:150px;height:auto;animation:dtDrive 8s cubic-bezier(.45,.05,.35,1) infinite}
+.dt-car .wh{transform-box:fill-box;transform-origin:center;animation:dtSpin .6s linear infinite}
+.dt-bag{position:absolute;bottom:64px;right:calc(13% + 64px);width:30px;opacity:0;animation:dtBag 8s ease infinite}
+.dt-car .puff{opacity:0;animation:dtPuff 8s ease infinite}
+@keyframes dtDrive{0%{left:-30%}32%{left:calc(87% - 230px)}62%{left:calc(87% - 230px)}100%{left:112%}}
+@keyframes dtBag{0%,36%{opacity:0;transform:translate(0,0) scale(.6)}42%{opacity:1;transform:translate(-6px,-10px) scale(1.1)}52%{opacity:1;transform:translate(-30px,8px) scale(1)}58%,100%{opacity:0;transform:translate(-40px,16px) scale(.8)}}
+@keyframes dtPuff{0%,60%{opacity:0}66%{opacity:.7}80%,100%{opacity:0}}
+@keyframes dtSpin{to{transform:rotate(360deg)}}
+@keyframes dtArrow{50%{transform:translateX(5px)}}
+@media(max-width:760px){.dt-in{grid-template-columns:1fr;padding-left:20px;padding-right:20px}.dt-scene{height:136px}.dt-booth{right:4%;transform:scale(.85);transform-origin:bottom right}.dt-sign{right:calc(4% + 112px);bottom:92px;font-size:15px}.dt-sign::after{height:48px;bottom:-48px}.dt-bag{right:calc(4% + 52px)}
+@keyframes dtDrive{0%{left:-40%}32%{left:calc(96% - 210px)}62%{left:calc(96% - 210px)}100%{left:115%}}}
+@media (prefers-reduced-motion:reduce){.dt-car{animation:none;left:calc(87% - 230px)}.dt-car .wh,.dt-bag,.dt-sign i,.dt-car .puff{animation:none}}
+</style>
+<section class="dthru" aria-labelledby="dtTitle" style="--dt-bg:#17331f;--dt-a:#f05a28;--dt-c:#f6b93b;--dt-ink:#17331f">
+  <div class="wrap dt-in">
+    <div>
+      <span class="dt-tag">STAY IN YOUR CAR</span>
+      <h2 id="dtTitle">Drive-thru <span>open</span></h2>
+      <p>Roll up to the window for cigarettes, cold beer and drinks. We'll hand it right out, no parking needed.</p>
+    </div>
+    <div class="dt-scene" aria-hidden="true">
+      <div class="dt-road"></div>
+      <div class="dt-sign">DRIVE-THRU<i>&#10140;</i></div>
+      <svg class="dt-booth" viewBox="0 0 120 96">
+        <rect x="6" y="22" width="108" height="74" rx="4" fill="#e9e4da"/>
+        <path d="M0 22h120l-6 14H6z" fill="#f05a28"/>
+        <path d="M12 22h12l-3 14h-12zM36 22h12l-3 14h-12zM60 22h12l-3 14h-12zM84 22h12l-3 14h-12zM108 22h12l-4 14h-11z" fill="#fff" opacity=".9"/>
+        <rect x="20" y="44" width="60" height="38" rx="4" fill="#9fd3ef" stroke="#555" stroke-width="3"/>
+        <path d="M26 50l18-0M26 56l10 0" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+        <rect x="14" y="80" width="72" height="6" rx="2" fill="#777"/>
+        <rect x="90" y="44" width="18" height="52" rx="2" fill="#bdb6a8"/>
+        <circle cx="50" cy="8" r="7" fill="#f6b93b"/><path d="M50 15v7" stroke="#777" stroke-width="3"/>
+      </svg>
+      <svg class="dt-bag" viewBox="0 0 30 34"><path d="M4 10h22l-2 22H6z" fill="#c9a26b"/><path d="M10 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="#8a6a3e" stroke-width="2.4"/><circle cx="15" cy="21" r="4" fill="#f05a28"/></svg>
+      <svg class="dt-car" viewBox="0 0 150 70">
+        <ellipse class="puff" cx="6" cy="56" rx="8" ry="5" fill="#ffffff"/>
+        <path d="M10 50c0-9 4-14 14-16l14-14c4-4 8-6 14-6h40c7 0 11 3 15 8l10 12h12c8 0 13 5 13 12v10H10z" fill="#f05a28"/>
+        <path d="M46 22c3-3 5-4 9-4h16v16H36zM77 18h17c4 0 7 2 9 5l8 11H77z" fill="#bfe6f7"/>
+        <path d="M10 50h130" stroke="#00000033" stroke-width="2"/>
+        <circle cx="132" cy="44" r="4" fill="#ffe08a"/>
+        <rect x="16" y="42" width="8" height="4" rx="2" fill="#ff6b6b"/>
+        <g class="wh"><circle cx="40" cy="58" r="11" fill="#1d1f22"/><circle cx="40" cy="58" r="4.5" fill="#cfcfcf"/><path d="M40 49v18M31 58h18" stroke="#555" stroke-width="2"/></g>
+        <g class="wh"><circle cx="112" cy="58" r="11" fill="#1d1f22"/><circle cx="112" cy="58" r="4.5" fill="#cfcfcf"/><path d="M112 49v18M103 58h18" stroke="#555" stroke-width="2"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+<!-- ===== END DRIVE-THRU STRIP ===== -->
+
+
+<style>
+.lead{color:var(--mute);margin:8px 0 28px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr)}}
+.cat{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cat .ph{border-radius:0;border-width:0 0 2px;min-height:190px}
+.cat-img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-bottom:4px solid var(--ember)}
+.cat div.t{padding:16px 18px 20px}
+.cat h3{font-size:26px;margin-bottom:6px}
+.cat p{margin:0;color:var(--mute);font-size:16px}
+.cat.ci{position:relative;padding:22px 22px 24px;border-top:5px solid var(--c);transition:transform .25s ease,box-shadow .25s ease}
+.cat.ci:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.14)}
+.cat.ci .ico{width:84px;height:84px;border-radius:22px;display:grid;place-items:center;color:var(--c);margin-bottom:14px;position:relative;
+  background:radial-gradient(circle at 30% 25%,var(--leaf2),var(--leaf) 70%);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent),0 8px 18px rgba(23,51,31,.28)}
+.cat.ci .ico::after{content:"";position:absolute;right:9px;top:9px;width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 3px var(--leaf)}
+.cat.ci .ico svg{width:52px;height:52px;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 40%,transparent))}
+.cat.ci:hover .ico svg{animation:icoPop .5s ease}
+@keyframes icoPop{40%{transform:scale(1.14) rotate(-6deg)}100%{transform:none}}
+.cat.ci div.t{padding:0}
+.cat.ci h3{font-size:24px;margin-bottom:6px}
+.cat.ci .brands{margin-top:10px;font-size:14px;line-height:1.5}
+.cat.ci .brands b{color:var(--ink)}
+.cat.ci.has-img{padding-top:0}
+.cat.ci .ci-img{display:block;width:calc(100% + 44px);margin:0 -22px;aspect-ratio:4/3;height:auto;object-fit:cover;transition:transform .5s ease}
+.cat.ci.has-img{overflow:hidden}
+.cat.ci.has-img:hover .ci-img{transform:scale(1.05)}
+.cat.ci.has-img .ico{margin-top:-46px;width:76px;height:76px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 45%,transparent),0 0 0 5px var(--card),0 8px 18px rgba(23,51,31,.3)}
+.cat.ci.has-img .ico svg{width:46px;height:46px}
+.cat.ci.has-img .t{padding-top:18px}
+.carry-note{margin-top:22px;color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){.cat.ci,.cat.ci:hover{transition:none;transform:none}.cat.ci:hover .ico svg{animation:none}}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:middle}
+</style>
+<section class="band" id="carry">
+  <div class="wrap">
+    <h2>What we carry in Loudon</h2>
+    <p class="lead">Much more than tobacco: a walk-in beer cave, walls of ice-cold drinks, snacks, candy, frozen treats and everyday essentials, all on Mulberry Street. Don't see your brand? Ask us, and we can usually get it in.</p>
+    <div class="grid" id="cats"></div>
+    <p class="carry-note">Beer, seltzers, tobacco and nicotine products are 21+ with valid ID. Tennessee Lottery sold here. EBT accepted on eligible items. Selection varies, so call to ask about a specific item.</p>
+  </div>
+</section>
+
+<style>
+.spec{background:var(--ember);color:#fff}
+.spec .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px clamp(40px,9vw,140px)}
+@media(max-width:700px){.spec .wrap{justify-content:flex-start}}
+.spec p{margin:8px 0 0;font-size:18px;color:#ffe6dc;max-width:46ch}
+.btn-xl{min-height:68px;padding:0 40px;font-size:21px;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:transform .15s}
+.btn-xl:hover{transform:translateY(-2px)}
+.peek{position:relative;display:inline-block}
+.peek .btn{position:relative;z-index:1;overflow:hidden}
+.peek .btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg)}
+.peek:hover .btn::after{animation:pkShine .7s ease-out}
+@keyframes pkShine{to{left:130%}}
+.peek:hover .btn{animation:pkWig .6s ease-in-out}
+@keyframes pkWig{0%,100%{transform:none}20%{transform:rotate(-4deg) scale(1.06)}40%{transform:rotate(4deg) scale(1.08)}60%{transform:rotate(-3deg) scale(1.06)}80%{transform:rotate(2deg) scale(1.04)}}
+.peek .it{position:absolute;left:50%;top:50%;width:36px;height:56px;margin:-28px 0 0 -18px;z-index:0;opacity:0;pointer-events:none;
+  transform:scale(.2);transition:transform .55s cubic-bezier(.2,1.7,.4,1) var(--d),opacity .2s var(--d)}
+.peek .it svg{display:block;width:100%;height:100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.peek:hover .it,.peek:focus-within .it{opacity:1;transform:translate(calc(var(--x) * var(--k,1)),calc(var(--y) * var(--k,1))) rotate(var(--r)) scale(1)}
+@media(max-width:700px){.peek{--k:.5}}
+.peek:hover .it svg,.peek:focus-within .it svg{animation:pkBob .9s ease-in-out infinite alternate;animation-delay:calc(var(--d) + .5s)}
+@keyframes pkBob{to{transform:translateY(-7px) rotate(6deg)}}
+@media(prefers-reduced-motion:reduce){.peek .it{display:none}}
+@media(max-width:600px){.peek{display:block}}
+
+@media(max-width:600px){.btn-xl{width:100%;justify-content:center}}
+</style>
+<section class="spec band" id="specials">
+  <div class="wrap">
+    <div>
+      <h2>This week's deals</h2>
+      <p>Carton prices and vape deals change often. Tap to see what's on sale, or call ahead.</p>
+    </div>
+    <span class="peek"><span class="it" aria-hidden="true" style="--x:-150px;--y:-46px;--r:-24deg;--d:0s;width:36px;height:56px;margin:-28px 0 0 -18px"><svg viewBox="0 0 30 50"><rect x="2" y="5" width="26" height="42" rx="5" fill="#e8231b"/><rect x="5" y="1" width="20" height="6" rx="2" fill="#d7dade"/><rect x="2" y="19" width="26" height="12" fill="#fff"/><rect x="6" y="8" width="3" height="36" rx="1.5" fill="#fff" opacity=".35"/></svg></span><span class="it" aria-hidden="true" style="--x:150px;--y:-50px;--r:22deg;--d:0.05s;width:36px;height:56px;margin:-28px 0 0 -18px"><svg viewBox="0 0 30 50"><rect x="2" y="5" width="26" height="42" rx="5" fill="#1d4ed8"/><rect x="5" y="1" width="20" height="6" rx="2" fill="#d7dade"/><rect x="2" y="19" width="26" height="12" fill="#e8eefc"/><rect x="6" y="8" width="3" height="36" rx="1.5" fill="#fff" opacity=".35"/></svg></span><span class="it" aria-hidden="true" style="--x:-205px;--y:16px;--r:-38deg;--d:0.1s;width:36px;height:56px;margin:-28px 0 0 -18px"><svg viewBox="0 0 30 50"><rect x="2" y="5" width="26" height="42" rx="5" fill="#1f9d55"/><rect x="5" y="1" width="20" height="6" rx="2" fill="#d7dade"/><rect x="2" y="19" width="26" height="12" fill="#111"/><rect x="6" y="8" width="3" height="36" rx="1.5" fill="#fff" opacity=".35"/></svg></span><span class="it" aria-hidden="true" style="--x:205px;--y:14px;--r:26deg;--d:0.15s;width:40px;height:58px;margin:-29px 0 0 -20px"><svg viewBox="0 0 34 50"><path d="M3 6l4-3 4 3 4-3 4 3 4-3 4 3 4-3v41l-4 3-4-3-4 3-4-3-4 3-4-3-4 3z" fill="#ffc300"/><ellipse cx="17" cy="25" rx="10" ry="7" fill="#e8231b"/><rect x="9" y="36" width="16" height="4" rx="2" fill="#fff" opacity=".8"/></svg></span><span class="it" aria-hidden="true" style="--x:-95px;--y:-84px;--r:-12deg;--d:0.2s;width:26px;height:60px;margin:-30px 0 0 -13px"><svg viewBox="0 0 24 56"><rect x="8" y="1" width="8" height="6" rx="1" fill="#e8231b"/><path d="M8 7h8v8l4 6v31a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V21l4-6z" fill="#3b1d10"/><rect x="4" y="28" width="16" height="12" fill="#e8231b"/></svg></span><span class="it" aria-hidden="true" style="--x:95px;--y:-90px;--r:15deg;--d:0.22s;width:34px;height:34px;margin:-17px 0 0 -17px"><svg viewBox="0 0 50 50"><path d="M25 3l6.5 14 15 1.6-11.3 10 3.3 15L25 36l-13.5 7.6 3.3-15L3.5 18.6l15-1.6z" fill="#ffd400" stroke="#fff" stroke-width="2"/></svg></span><span class="it" aria-hidden="true" style="--x:0px;--y:-86px;--r:-6deg;--d:0.12s;width:70px;height:44px;margin:-22px 0 0 -35px"><svg viewBox="0 0 64 40"><path d="M4 4h44l14 16-14 16H4z" fill="#e8231b" stroke="#fff" stroke-width="2.5"/><circle cx="50" cy="20" r="3.5" fill="#fff"/><text x="25" y="27" text-anchor="middle" font-family="Anton,Impact,sans-serif" font-size="18" fill="#fff">SALE</text></svg></span><span class="it" aria-hidden="true" style="--x:250px;--y:-30px;--r:20deg;--d:0.28s;width:26px;height:26px;margin:-13px 0 0 -13px"><svg viewBox="0 0 50 50"><path d="M25 3l6.5 14 15 1.6-11.3 10 3.3 15L25 36l-13.5 7.6 3.3-15L3.5 18.6l15-1.6z" fill="#ffd400" stroke="#fff" stroke-width="2"/></svg></span><button class="btn b-gold btn-xl" type="button" data-open-specials>See the deals →</button></span>
+  </div>
+</section>
+
+<style>
+/* Specials band: hover show (spotlight, moving stripes, bouncing heading, deals ticker) */
+.spec{position:relative;overflow:hidden;isolation:isolate}
+.spec .wrap{position:relative;z-index:1}
+.spec::before{content:"";position:absolute;inset:-60px;z-index:-1;opacity:0;transition:opacity .45s;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.09) 0 22px,transparent 22px 44px)}
+.spec::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.26),transparent 70%)}
+.spec.show::before{opacity:1;animation:specStripe 1.1s linear infinite}
+.spec.show::after{opacity:1}
+@keyframes specStripe{to{transform:translateX(48.5px)}}
+.spec h2 .w{display:inline-block;white-space:nowrap}
+.spec h2 .ch{display:inline-block;transition:color .3s}
+.spec.show h2 .ch{animation:specWave 1.4s ease-in-out infinite;animation-delay:calc(var(--i) * 45ms)}
+@keyframes specWave{0%,55%,100%{transform:none;color:#fff;text-shadow:none}15%{transform:translateY(-12px) rotate(-5deg) scale(1.12);color:#ffd27a;text-shadow:0 0 18px #ffd27a}30%{transform:translateY(3px) scale(.98)}}
+.spec .spark{position:absolute;z-index:0;pointer-events:none;color:#ffe680;font-size:var(--s);left:var(--l);top:var(--t);opacity:0;transform:scale(.3) rotate(0)}
+.spec.show .spark{animation:specSpark 1.8s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes specSpark{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(90deg)}}
+.spec-tick{position:absolute;left:0;right:0;bottom:0;z-index:1;height:36px;display:flex;align-items:center;overflow:hidden;background:rgba(23,51,31,.55);
+  transform:translateY(110%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),visibility 0s .45s}
+.spec.show .spec-tick{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),visibility 0s}
+.spec-tick .tr{display:flex;flex:none;gap:0;white-space:nowrap;font:800 15px/1 Archivo,system-ui,sans-serif;animation:specTick 18s linear infinite}
+.spec-tick .tr span{padding:0 18px}
+.spec-tick .tr b{color:#ffd27a}
+.spec-tick .tr i{font-style:normal;color:#ffd27a;opacity:.8}
+@keyframes specTick{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.spec-tick{display:none}}
+</style>
+<script>
+{
+  const band=document.getElementById('specials');
+  if(band){
+    const h=band.querySelector('h2');
+    if(h&&!h.querySelector('.ch')){let i=0;h.setAttribute('aria-label',h.textContent);
+      h.innerHTML=h.textContent.split(' ').map(w=>'<span class="w" aria-hidden="true">'+[...w].map(c=>'<span class="ch" style="--i:'+(i++)+'">'+c+'</span>').join('')+'</span>').join(' ');}
+    [['6%','18%','18px','0s'],['22%','70%','14px','.5s'],['48%','12%','12px','.9s'],['63%','78%','20px','.3s'],['88%','22%','16px','1.2s'],['94%','70%','12px','.7s']]
+      .forEach(([l,t,s,d])=>{const x=document.createElement('span');x.className='spark';x.setAttribute('aria-hidden','true');x.textContent='✦';
+        x.style.cssText='--l:'+l+';--t:'+t+';--s:'+s+';--d:'+d;band.appendChild(x);});
+    const tick=document.createElement('div');tick.className='spec-tick';tick.setAttribute('aria-hidden','true');band.appendChild(tick);
+    const fill=()=>{const items=[...document.querySelectorAll('#deals .deal')].map(d=>{const n=d.querySelector('b'),p=d.querySelector('.price');
+        return '<span><b>'+(n?n.textContent:'')+'</b> '+(p?p.textContent:'')+' <i>✦</i></span>';}).join('');
+      if(!items)return;tick.innerHTML='<div class="tr">'+items+items+items+items+'</div>';};
+    const on=()=>{if(!tick.firstChild)fill();band.classList.add('show');};
+    const off=()=>band.classList.remove('show');
+    band.addEventListener('pointerenter',on);band.addEventListener('pointerleave',off);
+    band.addEventListener('pointermove',e=>{const r=band.getBoundingClientRect();band.style.setProperty('--mx',(e.clientX-r.left)+'px');band.style.setProperty('--my',(e.clientY-r.top)+'px');});
+    if(matchMedia('(hover: none)').matches&&'IntersectionObserver' in window){let t=0;
+      const io=new IntersectionObserver(es=>{for(const e of es){if(e.isIntersecting){on();clearTimeout(t);t=setTimeout(off,4500);}}},{threshold:.6});io.observe(band);}
+  }
+}
+</script>
+
+<!-- ===== EMAIL SIGN-UP: on/off from the dashboard (Specials → "Show the email sign-up").
+     Sign-ups are collected by Netlify Forms when the site is hosted on Netlify (Netlify dashboard → Forms, with email alerts and CSV export).
+     Using another service later (HighLevel, Mailchimp)? Change the form's action and the fetch() below. ===== -->
+<style>
+.signup{background:#17331f;color:#fff;position:relative;overflow:hidden}
+.signup::before{content:"";position:absolute;right:-140px;top:-160px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,#f6b93b33,transparent 65%);pointer-events:none}
+.signup .wrap{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,56px);align-items:center}
+.signup h2{font-size:clamp(32px,5vw,48px)}.signup h2 em{font-style:normal;color:#f6b93b}
+.signup .sl{color:rgba(255,255,255,.78);margin:10px 0 0;max-width:44ch}
+.su-form{display:grid;gap:12px}
+.su-row{display:flex;flex-wrap:wrap;gap:10px}
+.su-row input{flex:1 1 200px;min-height:54px;border-radius:999px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;padding:0 22px;font:600 16px Archivo,system-ui,sans-serif}
+.su-row input::placeholder{color:rgba(255,255,255,.6)}
+.su-row input:focus{outline:none;border-color:#f6b93b;background:rgba(255,255,255,.12)}
+.su-btn{min-height:54px;border:0;border-radius:999px;padding:0 28px;background:#f05a28;color:#fff;font:800 17px Archivo,system-ui,sans-serif;cursor:pointer;transition:transform .15s}
+.su-btn:hover{transform:translateY(-2px)}.su-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.su-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:rgba(255,255,255,.82)}
+.su-check input{width:20px;height:20px;margin-top:1px;accent-color:#f6b93b;flex:none}
+.su-msg{font-weight:700;min-height:1.4em;font-size:15px}
+.su-msg.err{color:#ffb3ad}
+.su-done{display:none;font-size:20px;font-weight:800}.su-done em{font-style:normal;color:#f6b93b}
+.signup.done .su-form{display:none}.signup.done .su-done{display:block;animation:suPop .5s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes suPop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.su-hp{position:absolute;left:-9999px}
+@media(max-width:760px){.signup .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="signup band" id="signup" aria-labelledby="suTitle">
+  <div class="wrap">
+    <div>
+      <h2 id="suTitle">Be the <em>first</em> to know.</h2>
+      <p class="sl">Get carton deals, new vapes and this week's specials in your inbox before anyone else. No spam, just deals.</p>
+    </div>
+    <div>
+      <form class="su-form" id="suForm" name="specials-signup" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="specials-signup">
+        <input type="hidden" name="store" value="Tobacco Outlet">
+        <p class="su-hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="su-row">
+          <label class="su-hp" for="suName">First name</label>
+          <input id="suName" name="first_name" type="text" autocomplete="given-name" placeholder="First name (optional)" style="flex:1 1 250px;min-width:240px">
+          <label class="su-hp" for="suEmail">Email address</label>
+          <input id="suEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Your email address" required style="flex:2 1 260px">
+        </div>
+        <label class="su-check"><input type="checkbox" name="age_21_plus" value="yes" required> I'm 21 or older and want Tobacco Outlet specials and news by email. Unsubscribe anytime.</label>
+        <div class="su-row" style="align-items:center"><button class="su-btn" type="submit">Sign me up →</button><span class="su-msg" id="suMsg" role="status" aria-live="polite"></span></div>
+      </form>
+      <div class="su-done" role="status">You're on the list! <em>Watch your inbox</em> for this week's specials.</div>
+    </div>
+  </div>
+</section>
+<script>
+{
+  const sec=document.getElementById('signup'),f=document.getElementById('suForm'),msg=document.getElementById('suMsg');
+  window.SETTINGS.then(S=>{if(S&&S.specials&&S.specials.signup_enabled===false)sec.remove();});
+  f.addEventListener('submit',async e=>{
+    e.preventDefault();msg.className='su-msg';msg.textContent='';
+    const email=f.email.value.trim();
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.className='su-msg err';msg.textContent='Please enter a valid email address.';f.email.focus();return;}
+    if(!f.age_21_plus.checked){msg.className='su-msg err';msg.textContent='Please confirm you are 21 or older.';return;}
+    if(document.getElementById('devbar')||location.hash==='#framed'){msg.textContent='Preview only: sign-ups start collecting once the site is live.';return;}
+    const btn=f.querySelector('button');btn.disabled=true;msg.textContent='Signing you up…';
+    try{
+      const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+      if(!r.ok)throw new Error(r.status);
+      sec.classList.add('done');
+    }catch(err){msg.className='su-msg err';msg.textContent="Sorry, that didn't go through. Please try again, or call the store.";}
+    finally{btn.disabled=false;}
+  });
+}
+</script>
+<!-- ===== END EMAIL SIGN-UP ===== -->
+
+<style>
+.faq .wrap{max-width:900px}
+.faq h2{margin-bottom:8px}
+.faq details{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;font-weight:800;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:400;color:var(--mute);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 16px;color:var(--mute);max-width:68ch}
+.faq summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+</style>
+<section class="faq band" id="faq">
+  <div class="wrap">
+    <h2>Questions? We have answers.</h2>
+    <p class="lead">Quick answers about Tobacco Outlet on Mulberry Street.</p>
+    <details><summary>Do you sell cigarettes by the carton?</summary><p>Yes. Major and value brands by the pack or the carton. Don't see your brand? Ask us, and we can usually get it in.</p></details>
+    <details><summary>Do you carry vapes?</summary><p>Yes. Disposables, pods, devices and e-liquids, plus lighters, chargers and accessories.</p></details>
+    <details><summary>How late are you open?</summary><p>Monday to Saturday 8 AM to 11 PM, and Sunday 9 AM to 10 PM. Open 7 days a week.</p></details>
+    <details><summary>Where is the store?</summary><p>916 Mulberry St in Loudon, Tennessee 37774. Call us at (865) 657-3697.</p></details>
+    <details><summary>Do I need ID?</summary><p>Yes. You must be 21 or older with a valid photo ID to buy tobacco and vape products.</p></details>
+    <details><summary>Where can I get cold beer and drinks?</summary><p>Our sister store, Loudon Stop N Go Market at 2350 TN-72, has ice-cold beer, sodas, energy drinks and snacks.</p></details>
+  </div>
+</section>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do you sell cigarettes by the carton?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Major and value brands by the pack or the carton. Don't see your brand? Ask us, and we can usually get it in."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you carry vapes?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Disposables, pods, devices and e-liquids, plus lighters, chargers and accessories."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How late are you open?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Monday to Saturday 8 AM to 11 PM, and Sunday 9 AM to 10 PM. Open 7 days a week."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where is the store?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "916 Mulberry St in Loudon, Tennessee 37774. Call us at (865) 657-3697."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I need ID?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. You must be 21 or older with a valid photo ID to buy tobacco and vape products."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where can I get cold beer and drinks?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Our sister store, Loudon Stop N Go Market at 2350 TN-72, has ice-cold beer, sodas, energy drinks and snacks."
+   }
+  }
+ ]
+}
+</script>
+
+<style>
+.visit .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,40px);align-items:stretch}
+.map{--mland:light-dark(#e7e8e1,#202621);--mblock:light-dark(#f5f6f1,#29302a);--mroad:light-dark(#ffffff,#384139);
+  --mpark:light-dark(#cde4c3,#24392a);--mwater:light-dark(#b8d6ea,#1c3245);--mmain:light-dark(#f2c36b,#8c6a26);
+  display:block;border-radius:16px;overflow:hidden;min-height:380px;background:var(--card);position:relative;text-decoration:none;color:inherit}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{transition:transform .2s}.map:hover .pin{transform:translateY(-6px)}
+.tag{position:absolute;left:16px;top:16px;background:var(--bg);color:var(--ink);border-radius:12px;padding:10px 14px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-width:calc(100% - 32px)}
+.tag b{display:block;font-size:16px}.tag span{font-size:14px;color:var(--mute)}
+.mapbtn{position:absolute;right:16px;bottom:16px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.info{background:var(--leaf);color:#fff;border-radius:16px;padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:18px}
+.row{display:flex;gap:12px;align-items:flex-start}
+.row .k{font-size:13px;letter-spacing:.04em;color:var(--gold);font-weight:800;margin-bottom:2px}
+.row a{text-decoration:none;font-weight:600;white-space:nowrap}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:5px 0;border-bottom:1px solid #2f5139}.hours td:last-child{text-align:right;color:#d3ddd5}
+.note{font-size:13px;color:#a9b8ad}
+.hours tr.today td{color:#fff;font-weight:800}.hours tr.today td:last-child{color:var(--gold)}
+.status{margin-top:10px;font-weight:800;font-size:15px}
+.status i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+@media(max-width:820px){.visit .wrap{grid-template-columns:1fr}}
+</style>
+<section class="visit band" id="visit" style="padding-top:clamp(36px,5vw,72px)">
+  <div class="wrap">
+    <!-- Illustrated map (not to scale). Tapping opens the real Google Maps listing. -->
+    <a class="map" href="https://www.google.com/maps/place/?q=place_id:ChIJPf8UPS1_XogRU_Ofdv2bbuM" aria-label="Open Tobacco Outlet, 916 Mulberry St, Loudon TN in Google Maps">
+      <svg viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <pattern id="blk" width="80" height="80" patternUnits="userSpaceOnUse">
+            <rect width="80" height="80" fill="var(--mland)"/><rect x="8" y="8" width="64" height="64" rx="6" fill="var(--mblock)"/>
+          </pattern>
+          <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".35"/></filter>
+        </defs>
+        <rect width="800" height="520" fill="url(#blk)"/>
+        <path d="M0 0 L260 0 C220 90 120 120 0 140Z" fill="var(--mpark)"/>
+        <path d="M800 330 C700 360 640 440 660 520 L800 520Z" fill="var(--mwater)"/>
+        <g stroke="var(--mroad)" stroke-linecap="round" fill="none">
+          <path d="M160 0 L180 520" stroke-width="14"/><path d="M620 0 L600 520" stroke-width="14"/>
+          <path d="M0 110 L800 90" stroke-width="12"/><path d="M0 430 L800 450" stroke-width="12"/>
+        </g>
+        <!-- Mulberry St -->
+        <path d="M-20 300 C200 280 420 250 820 230" fill="none" stroke="var(--mmain)" stroke-width="30" stroke-linecap="round"/>
+        <path d="M-20 300 C200 280 420 250 820 230" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="2" stroke-dasharray="14 12"/>
+        <g transform="translate(240 322)" filter="url(#sh)">
+          <rect x="-64" y="-16" width="128" height="32" rx="6" fill="#fff" stroke="#17331f" stroke-width="2"/>
+          <text y="6" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="#17331f">Mulberry St</text>
+        </g>
+        <g transform="translate(450 250)">
+          <ellipse cx="0" cy="4" rx="22" ry="7" fill="#000" opacity=".3"/>
+          <g class="pin" filter="url(#sh)">
+            <path d="M0 0 C-10 -22 -34 -38 -34 -66 A34 34 0 1 1 34 -66 C34 -38 10 -22 0 0Z" fill="var(--ember)" stroke="#fff" stroke-width="3"/>
+            <circle cx="0" cy="-66" r="13" fill="#fff"/>
+          </g>
+        </g>
+      </svg>
+      <div class="tag"><b>Tobacco Outlet</b><span>916 Mulberry St · Loudon, TN</span></div>
+      <span class="btn b-ember mapbtn">Open in Google Maps</span>
+    </a>
+    <div class="info">
+      <h2>Find us</h2>
+      <div class="row"><span class="dot" style="background:var(--ember);margin-top:6px"></span>
+        <div><div class="k">Address</div>916 Mulberry St<br>Loudon, TN 37774<br>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=916+Mulberry+St+Loudon+TN+37774" style="color:var(--gold)">Get directions →</a></div></div>
+      <div class="row"><span class="dot" style="background:var(--gold);margin-top:6px"></span>
+        <div><div class="k">Phone</div><a href="tel:+18656573697">(865) 657-3697</a></div></div>
+      <div class="row"><span class="dot" style="background:var(--gold);margin-top:6px"></span>
+        <div><div class="k">Enjoyed your visit?</div><a href="https://search.google.com/local/writereview?placeid=ChIJPf8UPS1_XogRU_Ofdv2bbuM" style="color:var(--gold)">★ Leave us a Google review →</a></div></div>
+      <div class="row"><span class="dot" style="background:#6fbf73;margin-top:6px"></span>
+        <div style="flex:1"><div class="k">Hours</div>
+          <!-- HOURS: from the Google Business Profile -->
+          <table class="hours"><tbody id="hoursBody">
+            <tr data-days="1,2,3,4,5,6"><td>Monday – Saturday</td><td>8 AM – 11 PM</td></tr>
+            <tr data-days="0"><td>Sunday</td><td>9 AM – 10 PM</td></tr>
+          </tbody></table>
+          <div class="status" id="openNow"></div></div></div>
+      <p class="note">You must be 21 or older with a valid photo ID to purchase tobacco and vape products.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.sis .card{position:relative;overflow:hidden;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 28px;align-items:center;
+  border-radius:20px;padding:clamp(22px,3vw,34px);background:var(--sbg);color:#fff;box-shadow:0 18px 44px rgba(0,0,0,.22);transition:transform .25s,box-shadow .25s}
+.sis .card:hover{transform:translateY(-4px);box-shadow:0 26px 56px rgba(0,0,0,.3)}
+.sis .card::before{content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--sglow),transparent 65%);pointer-events:none}
+.sis .kick{font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--sacc);margin-bottom:4px}
+.sis .nm{font-family:Anton,Impact,sans-serif;font-size:clamp(28px,4vw,40px);line-height:1.02;margin:0}.sis .nm em{font-style:normal;color:var(--sacc)}
+.sis p{margin:8px 0 10px;color:rgba(255,255,255,.85);max-width:52ch}
+.sis .meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:rgba(255,255,255,.8)}
+.sis .meta b{color:var(--sacc);white-space:nowrap}.sis .meta span{white-space:nowrap}
+.sis .acts{display:flex;flex-direction:column;gap:10px;position:relative}
+.sis .go{background:var(--sacc);color:#111}.sis .dir{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.sis .go i{font-style:normal;display:inline-block;animation:sisArrow 1.1s ease-in-out infinite}
+@keyframes sisArrow{50%{transform:translateX(6px)}}
+.sis .mark{width:84px;height:84px;border-radius:20px;display:grid;place-items:center;background:rgba(255,255,255,.08);animation:sisBob 3s ease-in-out infinite}
+@keyframes sisBob{50%{transform:translateY(-6px) rotate(-3deg)}}
+@media(max-width:760px){.sis .card{grid-template-columns:minmax(0,1fr)}.sis .acts{flex-direction:row;flex-wrap:wrap}.sis .mark{width:64px;height:64px}}
+</style>
+<section class="sis band" id="sister" style="padding-top:0;--sbg:#1b1d21;--sacc:#ffb400;--sglow:rgba(215,38,30,.5)">
+  <div class="wrap"><div class="card">
+    <div class="mark"><span aria-hidden="true" style="display:flex;flex-direction:column;gap:5px;background:#000;padding:8px 7px;border-radius:10px"><i style="width:14px;height:14px;border-radius:50%;background:#d7261e;display:block;animation:sisL 2.4s infinite"></i><i style="width:14px;height:14px;border-radius:50%;background:#ffb400;display:block;animation:sisL 2.4s .8s infinite"></i><i style="width:14px;height:14px;border-radius:50%;background:#1f9d55;display:block;animation:sisL 2.4s 1.6s infinite"></i></span><style>@keyframes sisL{0%,30%{opacity:1;box-shadow:0 0 10px currentColor}34%,100%{opacity:.3;box-shadow:none}}</style></div>
+    <div>
+      <div class="kick">OUR SISTER STORE</div>
+      <h3 class="nm">STOP <em>N</em> GO MARKET</h3>
+      <p>Need ice-cold beer, sodas, energy drinks or snacks? Swing by our sister store on TN-72.</p>
+      <div class="meta"><span><b>5.0 ★</b> 29 Google reviews</span><span>2350 TN-72, Loudon</span><span>Open 7 days</span><span>(423) 237-3629</span></div>
+    </div>
+    <div class="acts">
+      <!-- LINK: once the Stop N Go site is live, change this href to its web address -->
+      <a class="btn go" data-preview="../index.html" href="https://www.google.com/maps/place/?q=place_id:ChIJfYb62Rl5XogRHoZSB9Iq8yE">Visit Stop N Go <i>→</i></a>
+      <a class="btn dir" href="https://www.google.com/maps/dir/?api=1&destination=2350+TN-72+Loudon+TN+37774">Directions</a>
+    </div>
+  </div></div>
+</section>
+
+
+<style>
+.foot{background:var(--leaf);color:#b5c2b8;font-size:15px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+.foot strong{color:#fff;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:22px;letter-spacing:.02em}
+.foot a{text-decoration:none}
+</style>
+<footer class="foot band" style="padding-block:28px">
+  <div class="wrap">
+    <strong>TOBACCO OUTLET</strong>
+    <span>916 Mulberry St, Loudon, TN 37774 · <a href="tel:+18656573697">(865) 657-3697</a></span>
+    <span>21+ only · © <span id="yr"></span> Tobacco Outlet</span>
+  </div>
+</footer>
+
+<style>
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:16px;background:rgba(8,14,10,.78)}
+.modal.open{display:grid}
+.box{position:relative;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--bg);color:var(--ink);border-radius:20px;border-top:10px solid var(--ember);box-shadow:0 30px 80px rgba(0,0,0,.45);animation:pop .25s ease-out}
+
+.box .ph{border-radius:0;border-width:0 0 2px;min-height:160px}
+.sp-img{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-bottom:4px solid var(--ember)}
+.box .in{padding:22px clamp(18px,4vw,30px) 26px}
+.modal.open .deal{animation:dealIn .5s cubic-bezier(.2,.9,.3,1.25) both}
+.modal.open .deal .price{animation:pricePop .5s cubic-bezier(.2,.9,.3,1.6) both;animation-delay:inherit}
+@keyframes dealIn{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes pricePop{0%{transform:scale(.3) rotate(-12deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes pop{0%{transform:translateY(40px) scale(.85);opacity:0}60%{transform:translateY(-6px) scale(1.02);opacity:1}100%{transform:none}}
+.box{animation:pop .55s cubic-bezier(.2,.9,.3,1.2)!important}
+.ember{display:inline-block;width:14px;height:14px;border-radius:50%;background:#f05a28;margin-right:12px;vertical-align:middle;position:relative;top:-5px;box-shadow:0 0 10px #f05a28,0 0 22px #f6b93b}
+.modal.open .ember{animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{from{transform:scale(.85);box-shadow:0 0 6px #f05a28}to{transform:scale(1.15);box-shadow:0 0 14px #f05a28,0 0 30px #f6b93b}}
+.box h2{font-size:clamp(32px,6vw,44px)}
+.box .sub{color:var(--mute);margin:6px 0 16px;font-size:15px}
+.deal{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.deal b{display:block}.deal span{color:var(--mute);font-size:14px}
+.price{font-family:Anton,Impact,sans-serif;font-size:28px;color:var(--ember);white-space:nowrap}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+.box .cta{margin-top:20px}
+.fine{font-size:13px;color:var(--mute);margin-top:14px}
+.age .in{text-align:center;padding-top:30px}
+.age .badge{display:inline-grid;place-items:center;width:92px;height:92px;border-radius:50%;background:var(--leaf);color:var(--gold);font-family:Anton,Impact,sans-serif;font-size:38px;margin-bottom:14px}
+.age .cta{justify-content:center}
+.age .no{display:none;margin-top:14px;font-weight:600;color:var(--ember)}
+</style>
+<!-- 21+ age check (shown once per visit, before anything else) -->
+<div class="modal" id="ageModal" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+  <div class="box age">
+    <div class="in">
+      <div class="badge">21+</div>
+      <h2 id="ageTitle">Are you 21 or older?</h2>
+      <p class="sub">This site shows tobacco and vape products. You must be 21 or older to enter.</p>
+      <div class="cta">
+        <button class="btn b-ember" type="button" id="ageYes">Yes, I'm 21+</button>
+        <button class="btn b-ghost" type="button" id="ageNo">No</button>
+      </div>
+      <p class="no" id="ageMsg">Sorry, you must be 21 or older to view this site.</p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="specialsModal" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+  <div class="box">
+    <button class="x" type="button" aria-label="Close deals" data-close>×</button>
+    <img class="sp-img" src="images/specials.jpg" width="1200" height="400" alt="Ice-cold sodas, beer, energy drinks and chips at Tobacco Outlet in Loudon">
+
+    <div class="in">
+      <h2 id="spTitle"><span class="ember" aria-hidden="true"></span>This week's deals</h2>
+      <p class="sub" id="spSub"></p>
+      <div id="deals"></div>
+      <div class="cta">
+        <a class="btn b-ember" href="https://www.google.com/maps/dir/?api=1&destination=916+Mulberry+St+Loudon+TN+37774">Come grab it</a>
+        <button class="btn b-ghost" type="button" data-close>Maybe later</button>
+      </div>
+      <p class="fine">While supplies last. Prices plus tax. 21+ with valid ID.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+/* ===== EDIT YOUR DEALS HERE =====
+   These are SAMPLE deals. Change name, detail and price; add or remove lines.
+   Set validThrough to the last day of the deal (YYYY-MM-DD) or leave "". */
+let SPECIALS = {
+  validThrough: "",
+  deals: [
+    {name: "Corona Extra 12-pack", detail: "12 oz bottles, ice cold", price: "$22.59"},
+    {name: "Modelo Especial 12-pack", detail: "12 oz cans", price: "$20.99"},
+    {name: "Monster Energy 16 oz", detail: "Mix & match flavors", price: "2 for $5.50"},
+    {name: "Right on the Money cigarettes", detail: "Per pack, plus tax", price: "$4.69"},
+    {name: "Southern Steel pipe tobacco", detail: "16 oz bag", price: "$13.99"}
+  ]
+};
+
+/* Product categories with photo recommendations. To add a photo, set src:"images/name.jpg" and alt:"..." */
+const ICONS = {"beer": "<path d=\"M11 16h20v22a4 4 0 0 1-4 4H15a4 4 0 0 1-4-4z\"/><path d=\"M31 20h4a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-4\"/><path d=\"M10 16a5 5 0 0 1 5-7 6 6 0 0 1 11-1 5 5 0 0 1 6 8\"/><path d=\"M17 23v12M25 23v12\"/>", "seltzer": "<path d=\"M16 12h16l-1 4v24a3 3 0 0 1-3 3h-8a3 3 0 0 1-3-3V16z\"/><path d=\"M17 8h14v4H17z\"/><path d=\"M17 24h14\"/><circle cx=\"22\" cy=\"31\" r=\"1.6\"/><circle cx=\"27\" cy=\"35\" r=\"1.3\"/><circle cx=\"25\" cy=\"29\" r=\"1\"/>", "soda": "<path d=\"M20 5h8v6c0 3 5 5 5 11v18a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V22c0-6 5-8 5-11z\"/><path d=\"M15 25h18M15 34h18\"/><path d=\"M38 10l2-2M39 16h3M36 6l1-3\"/>", "energy": "<rect x=\"14\" y=\"7\" width=\"20\" height=\"35\" rx=\"4\"/><path d=\"M17 7V5h14v2\"/><path d=\"M26 15l-6 10h6l-3 9 8-12h-6l3-7z\"/>", "water": "<path d=\"M24 6c6 8 12 14 12 22a12 12 0 0 1-24 0c0-8 6-14 12-22z\"/><path d=\"M18 30a6 6 0 0 0 6 6\"/>", "juice": "<path d=\"M12 17h24l-3 24a3 3 0 0 1-3 2H18a3 3 0 0 1-3-2z\"/><path d=\"M10 17h28\"/><path d=\"M26 17l4-12h5\"/><path d=\"M14 27h20\"/>", "chips": "<path d=\"M13 8h22l-2 4 2 4-1 18 1 6H13l1-6-1-18 2-4z\"/><path d=\"M13 8l2 4h18M15 40h18\"/><path d=\"M19 24c2-3 8-3 10 0-2 4-8 4-10 0z\"/>", "candy": "<rect x=\"15\" y=\"17\" width=\"18\" height=\"14\" rx=\"7\"/><path d=\"M15 24l-8-7v14zM33 24l8-7v14z\"/><path d=\"M21 17v14M27 17v14\"/>", "icecream": "<path d=\"M15 21h18l-9 22z\"/><path d=\"M14 21a10 10 0 0 1 20 0\"/><path d=\"M19 14a6 6 0 0 1 4-5\"/><path d=\"M18.5 28l8 6M21 34l6-4\"/>", "cigar": "<rect x=\"5\" y=\"25\" width=\"32\" height=\"7\" rx=\"3.5\"/><path d=\"M37 25.5h4a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-4\"/><path d=\"M14 25v7\"/><path d=\"M41 21c-3-2-1-5-3-8s1-6 0-8\"/>", "rolling": "<path d=\"M12 14h24v26a3 3 0 0 1-3 3H15a3 3 0 0 1-3-3z\"/><path d=\"M12 14l3-7h18l3 7\"/><path d=\"M24 38c-6-3-7-10-2-16 2 5 6 7 4 12\"/><path d=\"M24 38V27\"/>", "household": "<path d=\"M17 17h12l2 6v17a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V23z\"/><path d=\"M19 17v-6h6l7-3v6l-7 0v3\"/><path d=\"M38 9h3M38 13l3 1M38 5l3-1\"/><path d=\"M18 30h10\"/>"};
+const CATS = [
+  {t:"Cold beer & beer cave", i:"beer", img:"images/cats/beer.jpg", c:"var(--gold)", d:"Walk-in beer cave plus a full wall of coolers: 12-packs, 18s, cases and singles, domestic and imported.",
+   b:"Bud Light, Busch, Coors Light, Miller Lite, Michelob Ultra, Natural Light, Modelo, Corona, Pacifico, Victoria, Dos Equis, Heineken, Shiner Bock"},
+  {t:"Hard seltzers & malt drinks", i:"seltzer", img:"images/cats/seltzers.jpg", c:"var(--ember)", d:"Variety packs and singles of seltzers, hard teas, ciders and flavored malt drinks.",
+   b:"White Claw, Truly, Twisted Tea, Smirnoff Ice, Mike's, Topo Chico Hard Seltzer, Jack Daniel's Country Cocktails, Bold Rock, Seagram's"},
+  {t:"Sodas & soft drinks", i:"soda", img:"images/cats/sodas.jpg", c:"#6fbf73", d:"Ice-cold 20 oz bottles, 2-liters and 12- and 15-can packs.",
+   b:"Coca-Cola, Pepsi, Dr Pepper, Mountain Dew, Sprite, 7UP, Sunkist, Sun Drop, RC Cola"},
+  {t:"Energy drinks", i:"energy", img:"images/cats/energy.jpg", c:"var(--gold)", d:"A full door of energy, from classic cans to zero-sugar and pre-workout styles.",
+   b:"Red Bull, Monster, Reign, NOS, Rockstar, Ghost, C4"},
+  {t:"Water & sports drinks", i:"water", img:"images/cats/water.jpg", c:"#5aa9e6", d:"Cold bottles to grab and go, plus cases of water by the door.",
+   b:"Aquafina, Dasani, Crystal Geyser, Gatorade, Powerade, BodyArmor, Propel, Electrolit, vitaminwater"},
+  {t:"Juice, tea & coffee", i:"juice", img:"images/cats/juice-tea-coffee.jpg", c:"var(--ember)", d:"Juices, iced teas and ready-to-drink coffee for the road.",
+   b:"Minute Maid, Ocean Spray, Pure Leaf, Gold Peak, Java Monster, Dunkin'"},
+  {t:"Chips & snacks", i:"chips", img:"images/cats/chips.jpg", c:"var(--gold)", d:"Big-bag and single-serve chips, crackers and Mexican snack favorites.",
+   b:"Doritos, Takis, Cheetos, Ruffles, Tostitos, Pringles, Cheez-It, Corn Nuts, Sabritones"},
+  {t:"Candy & sweets", i:"candy", img:"images/cats/candy.jpg", c:"#e36fa1", d:"Chocolate bars, gummies, gum, lollipops and sweet pastries.",
+   b:"Reese's, Hershey's, Kit Kat, Skittles, M&M's, Haribo, Trolli, Ferrero, Bimbo"},
+  {t:"Ice cream & frozen treats", i:"icecream", img:"images/cats/ice-cream.jpg", c:"#5aa9e6", d:"Freezers full of cones, bars, sandwiches and frozen slush cups.",
+   b:"Blue Bunny, ICEE, Mini Melts, chocolate frozen bananas"},
+  {t:"Cigarettes, cigars & nicotine", i:"cigar", img:"images/cats/cigars.jpg", c:"var(--ember)", d:"Packs and cartons behind the counter, premium cigars, cigarillos and nicotine pouches.",
+   b:"Hi-Fi cigarillos, ZYN"},
+  {t:"Roll-your-own & pipe tobacco", i:"rolling", img:"images/cats/pipe-tobacco.jpg", c:"#6fbf73", d:"A full wall of pipe and rolling tobacco, plus cigarette tubes by the box.",
+   b:"Criss Cross, Southern Steel, Cherokee, Gambler, Golden Leaf, Largo, Traffic, Kentucky's Best, Classic, Top, Rebel"},
+  {t:"Household essentials", i:"household", img:"images/cats/household.jpg", c:"var(--gold)", d:"Quick stops for the basics: laundry, cleaning, kitchen and paper goods.",
+   b:"Tide, Clorox, Formula 409, Cascade, Glad, Ziploc, Puffs"}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+
+document.getElementById('cats').innerHTML = CATS.map((x,n)=>`
+  <article class="cat ci${x.img?' has-img':''}" style="--c:${x.c};--n:${n}">
+    ${x.img?`<img class="ci-img" src="${esc(x.img)}" alt="${esc(x.t)} at Tobacco Outlet in Loudon, TN" width="720" height="540" loading="lazy">`:''}
+    ${x.img?'':`<div class="ico" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${ICONS[x.i]}</svg></div>`}
+    <div class="t"><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p>${x.b?`<p class="brands"><b>Brands:</b> ${esc(x.b)}</p>`:''}</div>
+  </article>`).join('');
+
+const renderDeals=(fromFile)=>{
+document.getElementById('deals').innerHTML = SPECIALS.deals.map((d,i)=>`
+  <div class="deal" style="animation-delay:${(.35+i*.1).toFixed(2)}s"><div><b>${esc(d.name)}</b><span>${esc(d.detail)}</span></div><div class="price">${esc(d.price)}</div></div>`).join('');
+
+const sub=document.getElementById('spSub');
+if(SPECIALS.validThrough){
+  const [y,m,dd]=SPECIALS.validThrough.split('-').map(Number);
+  sub.textContent='Good through '+new Date(y,m-1,dd).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+'.';
+} else sub.textContent=fromFile?'Stop in and save.':'Stop in and save. Sample deals shown; edit them in the page code.';
+};
+renderDeals(false);
+/* Apply the owner's specials settings: on/off switch, pop-up switch, deals, and auto-hide after the 'good through' date */
+let specialsOn=true, popupOK=true;
+const hideSpecials=()=>{specialsOn=false;const b=document.getElementById('specials');if(b)b.remove();document.querySelectorAll('a[href="#specials"]').forEach(a=>a.remove());};
+const specialsReady=window.SETTINGS.then(S=>{const sp=S&&S.specials;if(!sp)return;
+  if(sp.enabled===false)return hideSpecials();
+  SPECIALS={validThrough:String(sp.valid_through||'').slice(0,10),deals:Array.isArray(sp.deals)?sp.deals.filter(d=>d&&d.name):[]};
+  if(SPECIALS.validThrough){const [y,m,d]=SPECIALS.validThrough.split('-').map(Number);if(new Date(y,m-1,d,23,59,59)<new Date())return hideSpecials();}
+  if(!SPECIALS.deals.length)return hideSpecials();
+  popupOK=sp.popup_on_visit!==false; renderDeals(true);
+  if(sp.banner){const im=document.querySelector('.sp-img');if(im)im.src=sp.banner;}});
+
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* Open / closed status in store time (Eastern). Minutes after midnight; day 0 = Sunday */
+const HOURS={0:[540,1320],1:[480,1380],2:[480,1380],3:[480,1380],4:[480,1380],5:[480,1380],6:[480,1380]};
+try{
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(p.weekday), mins=(+p.hour%24)*60+(+p.minute);
+  document.querySelectorAll('#hoursBody tr').forEach(r=>{if(r.dataset.days.split(',').map(Number).includes(day))r.classList.add('today');});
+  const [o,c]=HOURS[day], fmt=m=>{const h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?':'+String(mm).padStart(2,'0'):'')+(h<12?' AM':' PM');};
+  const s=document.getElementById('openNow');
+  if(mins>=o&&mins<c) s.innerHTML='<i style="background:#6fbf73"></i>Open now · closes at '+fmt(c);
+  else{const next=mins<o?'today at '+fmt(o):'tomorrow at '+fmt(HOURS[(day+1)%7][0]);s.innerHTML='<i style="background:var(--ember)"></i>Closed now · opens '+next;}
+}catch(e){}
+
+const get=k=>{try{return sessionStorage.getItem(k);}catch(e){return null;}};
+const set=(k,v)=>{try{sessionStorage.setItem(k,v);}catch(e){}};
+
+const ageM=document.getElementById('ageModal'), spM=document.getElementById('specialsModal');
+let lastFocus=null;
+const open=m=>{lastFocus=document.activeElement;m.classList.add('open');document.body.style.overflow='hidden';const f=m.querySelector('button');if(f)f.focus();};
+const close=m=>{m.classList.remove('open');if(!document.querySelector('.modal.open'))document.body.style.overflow='';if(lastFocus&&lastFocus.focus)lastFocus.focus();};
+
+const showSpecialsOnce=()=>specialsReady.then(()=>{
+  if(!specialsOn||!popupOK)return;
+  if(get('to_specials_seen')!=='1'&&SPECIALS.deals.length){setTimeout(()=>{open(spM);set('to_specials_seen','1');},1200);}
+});
+
+document.getElementById('ageYes').addEventListener('click',()=>{set('to_age_ok','1');close(ageM);showSpecialsOnce();});
+document.getElementById('ageNo').addEventListener('click',()=>{document.getElementById('ageMsg').style.display='block';});
+
+
+/* Fun click burst: confetti (Stop N Go) or rising embers (Tobacco Outlet) */
+const burst=(el,colors,rise)=>{
+  if(!el||!el.getBoundingClientRect||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  el.animate&&el.animate([{transform:'scale(1)'},{transform:'scale(.9)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:380,easing:'ease-out'});
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,N=rise?40:60;
+  for(let i=0;i<N;i++){
+    const d=document.createElement('i'),s=rise?3+Math.random()*6:6+Math.random()*9;
+    d.style.cssText='position:fixed;left:'+cx+'px;top:'+cy+'px;width:'+s+'px;height:'+(rise?s:s*(Math.random()<.5?1:.45))+'px;background:'+colors[i%colors.length]+
+      ';border-radius:'+(rise||Math.random()<.4?'50%':'2px')+';z-index:80;pointer-events:none;'+(rise?'box-shadow:0 0 8px '+colors[i%colors.length]:'');
+    document.body.appendChild(d);
+    const a=rise?(-Math.PI/2+(Math.random()-.5)*1.6):Math.random()*Math.PI*2, v=rise?160+Math.random()*320:140+Math.random()*280,
+      dx=Math.cos(a)*v, dy=Math.sin(a)*v-(rise?0:140), spin=Math.random()*900-450;
+    const kf=rise
+      ?[{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate('+(dx*.6)+'px,'+(dy*.6)+'px) scale(1.1)',opacity:1,offset:.5},{transform:'translate('+dx+'px,'+dy+'px) scale(.2)',opacity:0}]
+      :[{transform:'translate(-50%,-50%) rotate(0)',opacity:1},{transform:'translate('+(dx*.75)+'px,'+dy+'px) rotate('+(spin/2)+'deg)',opacity:1,offset:.45},{transform:'translate('+dx+'px,'+(dy+340)+'px) rotate('+spin+'deg)',opacity:0}];
+    const an=d.animate(kf,{duration:(rise?1300:1200)+Math.random()*600,easing:'cubic-bezier(.2,.7,.3,1)',delay:Math.random()*80});
+    an.onfinish=()=>d.remove();
+  }
+};
+document.querySelectorAll('[data-open-specials]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();burst(e.currentTarget,['#f05a28','#f6b93b','#ffd27a','#ff8a4c'],true);open(spM);}));
+spM.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>close(spM)));
+spM.addEventListener('click',e=>{if(e.target===spM)close(spM);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&spM.classList.contains('open'))close(spM);});
+
+if(get('to_age_ok')==='1') showSpecialsOnce(); else open(ageM);
+}
+</script>
+</body>
+</html>

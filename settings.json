@@ -1,0 +1,41 @@
+{
+  "specials": {
+    "enabled": true,
+    "popup_on_visit": true,
+    "valid_through": "",
+    "banner": "images/specials.jpg",
+    "signup_enabled": true,
+    "deals": [
+      {
+        "name": "Corona Extra 12-pack",
+        "detail": "12 oz bottles, ice cold",
+        "price": "$22.59"
+      },
+      {
+        "name": "Modelo Especial 12-pack",
+        "detail": "12 oz cans",
+        "price": "$20.99"
+      },
+      {
+        "name": "Monster Energy 16 oz",
+        "detail": "Mix & match flavors",
+        "price": "2 for $5.50"
+      },
+      {
+        "name": "Right on the Money cigarettes",
+        "detail": "Per pack, plus tax",
+        "price": "$4.69"
+      },
+      {
+        "name": "Southern Steel pipe tobacco",
+        "detail": "16 oz bag",
+        "price": "$13.99"
+      }
+    ]
+  },
+  "jingle": {
+    "enabled": true,
+    "label": "♪ Play the Tobacco Outlet jingle",
+    "file": "audio/jingle-outlet.mp3"
+  }
+}

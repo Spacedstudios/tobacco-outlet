@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tobacco Outlet · Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style id="brand">
+/* Dashboard skin: matches the store website (same colors and fonts) */
+:root{--hdr:#17331f;--line:#f05a28;--acc:#f6b93b;--btn:#f05a28;--btn-ink:#fff;--soft:#f3f4f1}
+html,body,button,input,textarea,select{font-family:Archivo,system-ui,sans-serif!important}
+body{background:var(--soft)!important}
+/* top bar */
+[class*="-AppHeader-css"],[class*="ToolbarContainer"]{background:var(--hdr)!important;border-bottom:4px solid var(--line)!important;box-shadow:none!important}
+[class*="AppHeaderContent"]{position:relative;padding-left:max(260px,calc(50% - 620px + 260px))!important}
+[class*="AppHeaderContent"]{min-height:56px}
+[class*="AppHeaderContent"]::before{content:"TOBACCO OUTLET";position:absolute;left:max(18px,calc(50% - 620px + 18px));top:9px;
+  font:400 26px/1 Anton,Impact,sans-serif;letter-spacing:.02em;color:#fff;padding-left:26px;white-space:nowrap;
+  background:radial-gradient(circle at 7px 5px,#f05a28 4px,transparent 5px),radial-gradient(circle at 7px 14px,#f6b93b 4px,transparent 5px),radial-gradient(circle at 7px 23px,#6fbf73 4px,transparent 5px);background-repeat:no-repeat;background-size:14px 28px;background-position:0 -2px}
+[class*="AppHeaderContent"]::after{content:"LOUDON · DASHBOARD";position:absolute;left:max(44px,calc(50% - 620px + 44px));bottom:6px;font:800 10px/1 Archivo,sans-serif;letter-spacing:.2em;color:var(--acc)}
+[class*="AppHeaderNavLink"],[class*="AppHeaderButton"],[class*="AppHeaderTestRepoIndicator"]{color:#e9eaec!important;font-weight:700!important}
+[class*="AppHeaderNavLink"]:hover,[class*="AppHeaderNavLink"].active,[class*="AppHeaderNavLink"][aria-current]{color:var(--acc)!important}
+[class*="AppHeaderNavLink"] svg,[class*="AppHeaderButton"] svg{color:inherit!important}
+[class*="ToolbarContainer"],[class*="ToolbarContainer"] *{color:#e9eaec!important}
+[class*="ToolbarContainer"] [class*="BackStatus"]{color:#7ee2a8!important}
+[class*="ToolbarContainer"] [class*="PublishedButton"],[class*="ToolbarContainer"] [class*="ToolbarButton"]{color:var(--btn-ink)!important}
+[class*="ToolbarSectionBackLink"]:hover{background:rgba(255,255,255,.08)!important}
+[class*="BackStatus"]{color:#7ee2a8!important}
+/* primary buttons */
+[class*="PublishedButton"],[class*="ToolbarButton"],[class*="LoginButton"]{background:var(--btn)!important;color:var(--btn-ink)!important;border-radius:999px!important;font-weight:800!important;border:0!important;padding:0 20px!important}
+[class*="AddButton"]{background:var(--acc)!important;color:#16181b!important;border-radius:999px!important;font-weight:800!important}
+/* cards and headings */
+[class*="-card-card"]{border-radius:16px!important;box-shadow:0 6px 24px rgba(0,0,0,.08)!important}
+[class*="CollectionTopHeading"],[class*="SidebarHeading"]{font-family:Anton,Impact,sans-serif!important;font-weight:400!important;letter-spacing:.02em!important;color:#16181b!important}
+[class*="ListCardTitle"]{font-weight:800!important;color:#16181b!important}
+[class*="SidebarNavLink"].active,[class*="sidebarNavLinkActive"]{color:var(--line)!important;border-left-color:var(--line)!important}
+/* form fields */
+[class*="FieldLabel"]{background:var(--hdr)!important;color:#fff!important;border-color:var(--hdr)!important;border-radius:8px 8px 0 0!important;font-weight:800!important;letter-spacing:.04em!important}
+[class*="ControlContainer"]:focus-within [class*="FieldLabel"]{background:var(--line)!important;border-color:var(--line)!important}
+[class*="ControlContainer"] input:focus,[class*="ControlContainer"] textarea:focus{border-color:var(--line)!important}
+[class*="NestedObjectLabel"],[class*="ExpandButtonContainer"]{font-weight:800!important;color:#16181b!important}
+[class*="StyledListItemTopBar"]{background:#efeee9!important}
+[class*="ToggleContainer"][aria-checked="true"] [class*="ToggleBackground"],[class*="ToggleBackground"][class*="Active"]{background-color:var(--line)!important}
+/* login screen */
+[class*="StyledAuthenticationPage"]{background:var(--hdr)!important}
+[class*="PageLogoIcon"]{display:none!important}
+[class*="StyledAuthenticationPage"]::before{content:"TOBACCO OUTLET";font:400 clamp(40px,7vw,64px)/1 Anton,Impact,sans-serif;color:#fff;letter-spacing:.02em;margin-bottom:6px}
+[class*="StyledAuthenticationPage"]::after{content:"LOUDON · DASHBOARD · OWNER LOGIN";order:-0;font:800 12px/1 Archivo,sans-serif;letter-spacing:.24em;color:var(--acc);margin-top:14px}
+
+/* Page in the website's dark color, sections as white cards like the site */
+body,[class*="AppMainContainer"],[class*="EditorContainer"],[class*="ControlPaneContainer"],[class*="NoPreviewContainer"]{background:#17331f!important}
+[class*="CollectionTopHeading"]{color:#16181b!important}
+[class*="ControlPaneContainer"]{padding-top:22px!important}
+[class*="ControlPaneContainer"] > [class*="ControlContainer"]{background:#fff;border-radius:18px;padding:0 18px 16px!important;margin:0 0 26px!important;border-top:8px solid var(--sec,#888);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+[class*="ControlPaneContainer"] > [class*="ControlContainer"] > [class*="ControlTopbar"] > label{background:var(--sec)!important;color:var(--sec-ink)!important;border-color:var(--sec)!important;
+  font:400 20px/1 Anton,Impact,sans-serif!important;letter-spacing:.04em!important;padding:10px 16px!important;border-radius:0 0 12px 12px!important;margin-left:0!important;text-transform:uppercase}
+[class*="ControlPaneContainer"] > [class*="ControlContainer"] [class*="TopBarContainer"]{background:color-mix(in srgb,var(--sec) 12%,#fff)!important;border-radius:12px!important}
+[class*="ControlPaneContainer"] > [class*="ControlContainer"] [class*="ControlContainer"]:focus-within [class*="FieldLabel"]{background:var(--sec)!important;border-color:var(--sec)!important;color:var(--sec-ink)!important}
+[class*="ControlPaneContainer"] > [class*="ControlContainer"] [class*="ToggleContainer"][aria-checked="true"] [class*="ToggleBackground"]{background-color:var(--sec-toggle,var(--sec))!important}
+[class*="ControlPaneContainer"] > [class*="ControlContainer"] [class*="AddButton"]{background:var(--sec)!important;color:var(--sec-ink)!important}
+[class*="ControlPaneContainer"] > [class*="ControlContainer"]:has(> [class*="ControlTopbar"] label[for^="jingle-field"]){--sec:#f6b93b;--sec-ink:#17331f;--sec-toggle:#d99a1c}
+[class*="ControlPaneContainer"] > [class*="ControlContainer"]:has(> [class*="ControlTopbar"] label[for^="specials-field"]){--sec:#f05a28;--sec-ink:#ffffff;--sec-toggle:#f05a28}
+[class*="ControlPaneContainer"] > [class*="ControlContainer"]:has(> [class*="ControlTopbar"] label[for^="emails-field"]){--sec:#3f7a4c;--sec-ink:#ffffff;--sec-toggle:#3f7a4c}
+</style>
+</head>
+<body>
+<script>
+/* Show the website's own photos inside the dashboard: site paths like "images/tv.jpg" live one folder up from /admin */
+new MutationObserver(()=>{document.querySelectorAll('img[src^="images/"]').forEach(i=>{i.setAttribute('src','../'+i.getAttribute('src'));});})
+  .observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src']});
+</script>
+<script src="https://unpkg.com/decap-cms@3.18.0/dist/decap-cms.js"></script>
+<script src="email-template.js"></script>
+<script>window.STORE={"name": "Tobacco Outlet", "address": "916 Mulberry St, Loudon, TN 37774", "phone": "(865) 657-3697", "site": "", "accent": "#f05a28", "btnInk": "#ffffff", "dark": "#17331f", "light": "#f6b93b", "tagline": "LOUDON, TN \u00b7 21+", "directions": "https://www.google.com/maps/dir/?api=1&destination=916+Mulberry+St+Loudon+TN+37774"};</script>
+<script src="subscribers-widget.js"></script>
+</body>
+</html>

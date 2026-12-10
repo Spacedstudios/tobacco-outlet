@@ -83,47 +83,6 @@ a{color:inherit}
 </style>
 </head>
 <body>
-<!-- ===== PREVIEW SWITCHER (for Daye only) — DELETE this whole block before the site goes live ===== -->
-<div id="devbar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 10px;padding:8px 12px;background:#000;color:#fff;font:600 13px/1.2 Archivo,system-ui,sans-serif;position:relative;z-index:100">
-  <span style="opacity:.65">Preview:</span>
-  <a href="https://claude.ai/artifact/AvFbPwJEFhEi5KQRiYJW9S" target="_top" style="color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;background:#333">Stop N Go Market</a>
-  <a href="https://claude.ai/artifact/EuKWVMVybDegBWM5kRpLRY" target="_top" style="color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;background:#f05a28">Tobacco Outlet</a>
-  <a href="https://claude.ai/artifact/FydgRinDaNxmAtxmoq4ThB" target="_top" style="color:#fff;text-decoration:none;padding:8px 14px;border-radius:999px;background:#333">QR Signs</a>
-  <span style="width:1px;height:22px;background:#444;margin:0 4px"></span>
-  <span id="devsizes" style="display:inline-flex;gap:4px;background:#222;border-radius:999px;padding:3px">
-    <button type="button" data-w="1280" style="all:unset;cursor:pointer;padding:6px 12px;border-radius:999px">Desktop</button>
-    <button type="button" data-w="820" style="all:unset;cursor:pointer;padding:6px 12px;border-radius:999px">iPad</button>
-    <button type="button" data-w="390" style="all:unset;cursor:pointer;padding:6px 12px;border-radius:999px">Phone</button>
-  </span>
-</div>
-<script>
-{
-  const bar=document.getElementById('devbar');
-  if(location.hash==='#framed'){bar.style.display='none';document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('#sister .go');if(!x)return;const u=new URL(x.getAttribute('href'),location.href);if(u.origin!==location.origin)return;e.preventDefault();parent.postMessage({devGo:u.pathname},location.origin);});}
-  else{
-    addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&typeof e.data.devGo==='string')location.href=e.data.devGo;});
-    const ACC='#f05a28';let ov=null,cur=0;
-    const paint=()=>bar.querySelectorAll('#devsizes button').forEach(b=>{const on=+b.dataset.w===cur;b.style.background=on?ACC:'transparent';b.style.color=on?'#fff':'#bbb';});
-    const fit=()=>{if(!ov)return;const f=ov.querySelector('iframe'),top=bar.offsetHeight,
-      s=Math.min(1,(innerWidth-24)/cur),h=(innerHeight-top-24)/s;
-      f.style.width=cur+'px';f.style.height=h+'px';f.style.transform='scale('+s+')';ov.style.top=top+'px';};
-    const show=w=>{cur=w;try{sessionStorage.setItem('dev_w',w);}catch(e){}
-      if(ov){ov.remove();ov=null;document.body.style.overflow='';}
-      if(w){ov=document.createElement('div');
-        ov.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;background:#2a2d31;display:flex;justify-content:center;padding-top:12px;overflow:hidden';
-        const f=document.createElement('iframe');f.title='Device preview';
-        f.src=location.href.split('#')[0]+'#framed';
-        f.style.cssText='border:0;background:#fff;border-radius:22px;box-shadow:0 0 0 8px #111,0 20px 60px rgba(0,0,0,.5);transform-origin:top center;flex:none';
-        ov.appendChild(f);document.body.appendChild(ov);document.body.style.overflow='hidden';fit();}
-      paint();};
-    bar.querySelectorAll('#devsizes button').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.w)));
-    addEventListener('resize',fit);
-    let saved=1280;try{saved=+sessionStorage.getItem('dev_w')||1280;}catch(e){}
-    show(saved);
-  }
-}
-</script>
-<!-- ===== END PREVIEW SWITCHER ===== -->
 
 <style>
 .top{position:sticky;top:0;z-index:20;background:var(--leaf);color:#fff;border-bottom:4px solid var(--ember)}

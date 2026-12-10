@@ -6,9 +6,9 @@
 window.SETTINGS=fetch('settings.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tobacco Outlet | Cigarettes, Cartons, Vapes &amp; Cigars in Loudon, TN</title>
-<meta name="description" content="Tobacco and vape shop on Mulberry St in Loudon, TN. Cigarettes by the pack or carton, cigars, vapes, rolling tobacco and accessories. Open late, 7 days. 21+.">
+<meta name="description" content="Tobacco and vape shop with a drive-thru on Mulberry St in Loudon, TN. Cigarettes by the pack or carton, cigars, vapes, rolling tobacco and accessories. Open late, 7 days. 21+.">
 <meta property="og:title" content="Tobacco Outlet | Tobacco &amp; Vape Shop in Loudon, TN">
-<meta property="og:description" content="Cigarettes, cigars, vapes and accessories on Mulberry St in Loudon. Rated 4.8 stars on Google.">
+<meta property="og:description" content="Cigarettes, cigars, vapes and accessories on Mulberry St in Loudon. Drive-thru. Rated 4.8 stars on Google.">
 <meta property="og:type" content="website">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Tobacco Outlet">
@@ -27,7 +27,12 @@ window.SETTINGS=fetch('settings.json',{cache:'no-store'}).then(r=>r.ok?r.json():
   "@context": "https://schema.org",
   "@type": "Store",
   "name": "Tobacco Outlet",
-  "description": "Tobacco and vape shop on Mulberry Street in Loudon, Tennessee: cigarettes by the pack or carton, cigars, vapes, rolling tobacco and smoke accessories. 21+ only.",
+  "description": "Tobacco and vape shop with a drive-thru on Mulberry Street in Loudon, Tennessee: cigarettes by the pack or carton, cigars, vapes, rolling tobacco and smoke accessories. 21+ only.",
+  "amenityFeature": {
+    "@type": "LocationFeatureSpecification",
+    "name": "Drive-thru",
+    "value": true
+  },
   "priceRange": "$",
   "currenciesAccepted": "USD",
   "areaServed": {"@type": "City", "name": "Loudon, Tennessee"},
@@ -178,6 +183,9 @@ a{color:inherit}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .addr{margin-top:22px;font-size:15px;color:#b5c2b8}
 .addr strong{color:#fff}
+.dt-note{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;width:fit-content;max-width:100%;margin:0 0 18px;background:rgba(240,90,40,.2);border:1px solid var(--gold);border-radius:14px;padding:10px 16px}
+.dt-note b{flex:none;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.03em;line-height:1;color:var(--gold)}
+.dt-note span{flex:1 1 12em;min-width:0;font-size:15px;line-height:1.35;color:#e7eee8}
 .hero-img{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:clamp(240px,34vw,520px);object-fit:cover;object-position:50% 45%;border-radius:16px;
   box-shadow:0 0 0 4px var(--gold),0 24px 60px rgba(0,0,0,.5);background:#24272c}
 .hero .ph{min-height:clamp(260px,38vw,440px);background-color:var(--leaf2);color:#c3cfc6}
@@ -194,6 +202,7 @@ a{color:inherit}
       <h1 class="kick">Tobacco Outlet · Tobacco &amp; vape shop on Mulberry St in Loudon, TN</h1>
       <p class="slogan">Loudon's <span class="g">tobacco</span> shop.</p>
       <p>Cigarettes, cigars, vapes, rolling tobacco and accessories at fair prices, right on Mulberry Street.</p>
+      <div class="dt-note"><b>Drive-thru</b> <span>Pull up to the window and stay in your car.</span></div>
       <div class="cta">
         <a class="btn b-gold" href="https://www.google.com/maps/dir/?api=1&destination=916+Mulberry+St+Loudon+TN+37774">Get directions</a>
         <a class="btn b-ghost" href="tel:+18656573697">Call the store</a>
@@ -539,6 +548,7 @@ a{color:inherit}
     <details><summary>Do you carry vapes?</summary><p>Yes. Disposables, pods, devices and e-liquids, plus lighters, chargers and accessories.</p></details>
     <details><summary>How late are you open?</summary><p>Monday to Saturday 8 AM to 11 PM, and Sunday 9 AM to 10 PM. Open 7 days a week.</p></details>
     <details><summary>Where is the store?</summary><p>916 Mulberry St in Loudon, Tennessee 37774. Call us at (865) 657-3697.</p></details>
+    <details><summary>Do you have a drive-thru?</summary><p>Yes. Pull up to the window at 916 Mulberry Street and stay in your car.</p></details>
     <details><summary>Do I need ID?</summary><p>Yes. You must be 21 or older with a valid photo ID to buy tobacco and vape products.</p></details>
     <details><summary>Where can I get cold beer and drinks?</summary><p>Our sister store, Loudon Stop N Go Market at 2350 TN-72, has ice-cold beer, sodas, energy drinks and snacks.</p></details>
   </div>
@@ -578,6 +588,14 @@ a{color:inherit}
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "916 Mulberry St in Loudon, Tennessee 37774. Call us at (865) 657-3697."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you have a drive-thru?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Pull up to the window at 916 Mulberry Street and stay in your car."
    }
   },
   {
@@ -665,6 +683,8 @@ a{color:inherit}
         <a href="https://www.google.com/maps/dir/?api=1&destination=916+Mulberry+St+Loudon+TN+37774" style="color:var(--gold)">Get directions →</a></div></div>
       <div class="row"><span class="dot" style="background:var(--gold);margin-top:6px"></span>
         <div><div class="k">Phone</div><a href="tel:+18656573697">(865) 657-3697</a></div></div>
+      <div class="row"><span class="dot" style="background:var(--ember);margin-top:6px"></span>
+        <div><div class="k">Drive-thru</div>Pull up to the window and stay in your car.</div></div>
       <div class="row"><span class="dot" style="background:var(--gold);margin-top:6px"></span>
         <div><div class="k">Enjoyed your visit?</div><a href="https://search.google.com/local/writereview?placeid=ChIJPf8UPS1_XogRU_Ofdv2bbuM" style="color:var(--gold)">★ Leave us a Google review →</a></div></div>
       <div class="row"><span class="dot" style="background:#6fbf73;margin-top:6px"></span>
